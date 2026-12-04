@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="vm-token" content="snapshot" />
+    <meta name="vm-readonly" content="1" />
+    <title>Vulnerability Management (snapshot 04 Dec 2026 10:39 IST)</title>
+<script>
+(() => {
+  const N = 128, BASE = location.pathname.replace(/[^/]*$/, ''), shards = {};
+  const h = (s) => { let n = 0; for (let i = 0; i < s.length; i++) n += s.charCodeAt(i); return n % N; };
+  const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
+  const real = window.fetch.bind(window);
+  window.__VM_SNAPSHOT = "04 Dec 2026 10:39 IST";
+  window.fetch = async (input, init) => {
+    const url = new URL(typeof input === 'string' ? input : input.url, location.href);
+    if (!url.pathname.startsWith('/api/')) return real(input, init);
+    if ((init?.method || 'GET').toUpperCase() !== 'GET') return json({ error: 'This is a read-only snapshot.' }, 403);
+    const name = url.pathname.slice(5), id = url.searchParams.get('id') ?? url.searchParams.get('key');
+    if (name === 'endpoint') return real(BASE + 'data/endpoint/' + encodeURIComponent(id) + '.json');
+    if (id != null && ['cve', 'cveinfo', 'fixaction'].includes(name)) {
+      const f = BASE + 'data/' + name + '/' + h(id) + '.json';
+      shards[f] ??= real(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+      const m = await shards[f];
+      return id in m ? json(m[id]) : json({ error: 'not in this snapshot' }, 404);
+    }
+    return real(BASE + 'data/' + name + '.json');
+  };
+})();
+</script>
+
+    <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
+    <script type="module" crossorigin src="/app/assets/vmlive-DwdYgKXn.js"></script>
+    <link rel="modulepreload" crossorigin href="/app/assets/react-vendor-Tx6aIonx.js">
+    <link rel="stylesheet" crossorigin href="/app/assets/vmlive-D2L7GQ7i.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

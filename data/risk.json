@@ -1,0 +1,1 @@
+[{"kind":"cve","num":78,"scope":{"kind":"all"},"scope_label":"All endpoints","scope_size":16,"cve":"CVE-2016-4117","reason":"ytrfd","by":"Sarah Johnson","at":"2026-12-03T13:29:12.350906Z","cves":1,"priority":"P0","kev":1,"affected":[{"endpoint":"e194bde01c53924a","num":21,"host":"DESKTOP-JDA3TRE","software":["Adobe Flash Player 11 Plugin"],"cves":1}]}]
